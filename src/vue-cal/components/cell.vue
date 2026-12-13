@@ -489,7 +489,7 @@ const cellEventListeners = computed(() => {
     }
   }
 
-  if (config.time && view.isDay || view.isDays || view.isWeek) {
+  if (config.time && view.isDay || view.isDays || view.isWeek || view.isMonth) {
     eventListeners.touchstart = e => {
       onMousedown(e.e || e)
       externalHandlers.touchstart?.({ e, cell: cellInfo.value, cursor: cursorInfo.value, view })
