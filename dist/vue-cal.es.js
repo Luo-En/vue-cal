@@ -1,4 +1,4 @@
-import { computed as C, reactive as ke, watch as De, toRefs as Ct, ref as de, onBeforeUnmount as We, nextTick as qe, inject as Le, openBlock as R, createElementBlock as G, renderSlot as N, unref as T, Fragment as fe, renderList as we, normalizeClass as ye, createCommentVNode as ae, createElementVNode as he, createVNode as Pe, Transition as Ue, withCtx as K, createBlock as He, resolveDynamicComponent as st, mergeProps as ue, toHandlers as Je, normalizeProps as oe, onMounted as tt, toDisplayString as ve, createTextVNode as Ze, withModifiers as lt, normalizeStyle as pe, TransitionGroup as rt, createSlots as Ae, useTemplateRef as Ot, useId as Ht, useAttrs as Vt, provide as ot, guardReactiveProps as ie } from "vue";
+import { computed as C, reactive as ke, watch as De, toRefs as Ct, ref as de, onBeforeUnmount as We, nextTick as qe, inject as Le, openBlock as R, createElementBlock as G, renderSlot as N, unref as T, Fragment as fe, renderList as we, normalizeClass as ye, createCommentVNode as ae, createElementVNode as he, createVNode as Pe, Transition as Ue, withCtx as K, createBlock as He, resolveDynamicComponent as st, mergeProps as ce, toHandlers as Je, normalizeProps as oe, guardReactiveProps as ie, onMounted as tt, toDisplayString as ve, createTextVNode as Ze, withModifiers as lt, normalizeStyle as pe, TransitionGroup as rt, createSlots as Ae, useTemplateRef as Ot, useId as Ht, useAttrs as Vt, provide as ot } from "vue";
 /**
   * vue-cal v5.0.1-rc.46
   * (c) 2024-2026 Antoni Andre <antoniandre.web@gmail.com>
@@ -589,8 +589,8 @@ const vt = (r, e) => {
       s: () => le(i, _).s
     };
     return z.replace(/(\{[a-zA-Z]+\}|[a-zA-Z]+)/g, (Q, me) => {
-      const ce = ne[me.replace(/\{|\}/g, "")];
-      return ce !== void 0 ? ce() : me;
+      const ue = ne[me.replace(/\{|\}/g, "")];
+      return ue !== void 0 ? ue() : me;
     });
   }, H = (i) => {
     const z = i.getMonth() + 1, _ = i.getDate();
@@ -603,11 +603,11 @@ const vt = (r, e) => {
     }
     if (i instanceof Date && z === "HH:mm") return Q ? "24:00" : J(i);
     Y = {}, _ || (_ = v.value);
-    const me = le(i, _), ce = z.replace(/(\{[a-zA-Z]+\}|[a-zA-Z]+)/g, (Ve, $e) => {
+    const me = le(i, _), ue = z.replace(/(\{[a-zA-Z]+\}|[a-zA-Z]+)/g, (Ve, $e) => {
       const m = me[$e.replace(/\{|\}/g, "")];
       return m !== void 0 ? m : $e;
     });
-    return Q ? ce.replace("23:59", "24:00") : ce;
+    return Q ? ue.replace("23:59", "24:00") : ue;
   }, J = (i) => {
     const z = i.getHours(), _ = i.getMinutes();
     return `${(z < 10 ? "0" : "") + z}:${(_ < 10 ? "0" : "") + _}`;
@@ -628,7 +628,7 @@ const vt = (r, e) => {
     }
   }, X = (i, z) => {
     if (k.D) return k;
-    const _ = i.getFullYear(), ne = i.getMonth() + 1, Q = i.getDate(), ce = (i.getDay() - 1 + 7) % 7;
+    const _ = i.getFullYear(), ne = i.getMonth() + 1, Q = i.getDate(), ue = (i.getDay() - 1 + 7) % 7;
     return k = {
       // Year.
       YYYY: _,
@@ -654,28 +654,28 @@ const vt = (r, e) => {
       S: () => te(Q),
       // st, nd, rd, th.
       // Day of the week.
-      d: ce + 1,
+      d: ue + 1,
       // 1 to 7 with 7 = Sunday.
       // Some locales have same start for all the days, so they have specific abbrev in weekDaysShort.
-      dd: () => z.weekDaysShort.length ? z.weekDaysShort[ce] : z.weekDays[ce][0],
+      dd: () => z.weekDaysShort.length ? z.weekDaysShort[ue] : z.weekDays[ue][0],
       // M to S.
-      ddd: () => z.weekDaysShort.length ? z.weekDaysShort[ce] : z.weekDays[ce].substr(0, 3),
+      ddd: () => z.weekDaysShort.length ? z.weekDaysShort[ue] : z.weekDays[ue].substr(0, 3),
       // Mon to Sun.
-      dddd: () => z.weekDays[ce]
+      dddd: () => z.weekDays[ue]
       // Monday to Sunday.
     }, k;
   }, le = (i, z) => {
     if (Y.am) return Y;
     let _, ne, Q;
     i instanceof Date ? (_ = i.getHours(), ne = i.getMinutes(), Q = i.getSeconds()) : (_ = Math.floor(i / 60), ne = Math.floor(i % 60));
-    const me = _ % 12 ? _ % 12 : 12, ce = (z || { am: "am", pm: "pm" })[_ === 24 || _ < 12 ? "am" : "pm"];
+    const me = _ % 12 ? _ % 12 : 12, ue = (z || { am: "am", pm: "pm" })[_ === 24 || _ < 12 ? "am" : "pm"];
     return Y = {
       H: _,
       h: me,
       HH: _.toString().padStart(2, 0),
       hh: me.toString().padStart(2, 0),
-      am: ce,
-      AM: ce.toUpperCase(),
+      am: ue,
+      AM: ue.toUpperCase(),
       m: ne,
       mm: ne.toString().padStart(2, 0),
       s: Q
@@ -863,11 +863,11 @@ const vt = (r, e) => {
       return ne;
     }
     for (let Q = u; Q <= J; Q++) {
-      const me = `${Q}`, ce = w[me];
-      if (!ce) continue;
+      const me = `${Q}`, ue = w[me];
+      if (!ue) continue;
       const Ve = Q === u ? ee : 1, $e = Q === J ? te : 12;
       for (let m = Ve; m <= $e; m++) {
-        const P = String(m).padStart(2, "0"), A = ce[P];
+        const P = String(m).padStart(2, "0"), A = ue[P];
         if (A)
           for (const q in A) {
             const x = +q;
@@ -1237,7 +1237,7 @@ const vt = (r, e) => {
     const { isValid: B, isSameDate: Z } = e;
     (!p.value || !B(p.value) || !Z(d, p.value)) && (d.setHours(0, 0, 0, 0), p.value = d, E && o("update:selectedDate", d));
   }
-  function ce(d) {
+  function ue(d) {
     !d && !f.value.getDay() ? Q(e.addDays(f.value, 1), !0, !0) : (h.value = "left", J());
   }
   function Ve(d) {
@@ -1259,7 +1259,7 @@ const vt = (r, e) => {
     m(0);
   }
   const q = C(() => c.getViewEvents($.value)), x = c.createEvent, L = c.deleteEvent;
-  return De(() => r.view, (d) => te(d, !1)), De(() => r.availableViews, ee), De(() => r.datePicker, () => te("month")), De(() => r.viewDate, (d) => Q(d, !1)), De(() => r.selectedDate, (d) => me(d, !1)), De(() => r.startWeekOnSunday, (d) => ce(d)), De(() => r.hideWeekends, (d) => Ve(d)), De(() => r.hideWeekdays, $e), De(() => O.value, () => {
+  return De(() => r.view, (d) => te(d, !1)), De(() => r.availableViews, ee), De(() => r.datePicker, () => te("month")), De(() => r.viewDate, (d) => Q(d, !1)), De(() => r.selectedDate, (d) => me(d, !1)), De(() => r.startWeekOnSunday, (d) => ue(d)), De(() => r.hideWeekends, (d) => Ve(d)), De(() => r.hideWeekdays, $e), De(() => O.value, () => {
     O.value > 90 && console.warn("Vue Cal: high cell count detected. Performance may degrade when interactions are enabled.");
   }), De(() => r.watchRealTime, (d) => {
     d && r.time ? W() : b = clearTimeout(b);
@@ -1539,15 +1539,15 @@ const vt = (r, e) => {
                 (R(), G("div", {
                   key: T(o).id + T(o).start.getTime()
                 }, [
-                  Y.$slots.title || Y.$slots[`title.${T(o).id}`] ? (R(), He(st(T(n).clickToNavigate && T(o).broaderView ? "button" : "div"), ue({
+                  Y.$slots.title || Y.$slots[`title.${T(o).id}`] ? (R(), He(st(T(n).clickToNavigate && T(o).broaderView ? "button" : "div"), ce({
                     key: 0,
                     class: "vuecal__title"
                   }, Je(k.value)), {
                     default: K(() => [
-                      Y.$slots[`title.${T(o).id}`] ? N(Y.$slots, `title.${T(o).id}`, oe(ue({ key: 0 }, T(o)))) : N(Y.$slots, "title", oe(ue({ key: 1 }, T(o))))
+                      Y.$slots[`title.${T(o).id}`] ? N(Y.$slots, `title.${T(o).id}`, oe(ie(T(o))), void 0, void 0, 0) : N(Y.$slots, "title", oe(ie(T(o))), void 0, void 0, 1)
                     ]),
                     _: 3
-                  }, 16)) : (R(), He(st(T(n).clickToNavigate && T(o).broaderView ? "button" : "div"), ue({
+                  }, 16)) : (R(), He(st(T(n).clickToNavigate && T(o).broaderView ? "button" : "div"), ce({
                     key: 1,
                     class: "vuecal__title"
                   }, Je(k.value), {
@@ -1560,10 +1560,9 @@ const vt = (r, e) => {
           ]),
           T(n).todayButton ? (R(), G(fe, { key: 0 }, [
             Y.$slots["today-button"] ? N(Y.$slots, "today-button", {
-              key: 0,
               navigate: () => !T(o).containsToday && T(o).goToToday(),
               active: T(o).containsToday
-            }) : (R(), G("button", {
+            }, void 0, void 0, 0) : (R(), G("button", {
               key: 1,
               class: ye(["vuecal__nav vuecal__nav--today vuecal__nav--default", { "vuecal__nav--active": T(o).containsToday }]),
               onClick: v[1] || (v[1] = (p) => !T(o).containsToday && T(o).goToToday()),
@@ -1730,7 +1729,7 @@ const vt = (r, e) => {
     };
     return tt(() => f._.register(j.value)), We(() => {
       V.holdTimer && (V.holdTimer = clearTimeout(V.holdTimer)), V.touchAndDragTimer && (V.touchAndDragTimer = clearTimeout(V.touchAndDragTimer)), b && (b = clearTimeout(b)), f._.unregister();
-    }), ($, M) => (R(), G("div", ue({ class: "vuecal__event" }, Je(se.value, !0), {
+    }), ($, M) => (R(), G("div", ce({ class: "vuecal__event" }, Je(se.value, !0), {
       ref_key: "eventEl",
       ref: j,
       class: g.value,
@@ -1740,16 +1739,7 @@ const vt = (r, e) => {
       onDragend: M[3] || (M[3] = (h) => l.value && T(k).eventDragEnd(h, f))
     }), [
       he("div", an, [
-        $.$slots["event.all-day"] ? N($.$slots, "event.all-day", {
-          key: 0,
-          event: f
-        }) : $.$slots[`event.${T(c).id}`] ? N($.$slots, `event.${T(c).id}`, {
-          key: 1,
-          event: f
-        }) : N($.$slots, "event", {
-          key: 2,
-          event: f
-        }, () => [
+        $.$slots["event.all-day"] ? N($.$slots, "event.all-day", { event: f }, void 0, void 0, 0) : $.$slots[`event.${T(c).id}`] ? N($.$slots, `event.${T(c).id}`, { event: f }, void 0, void 0, 1) : N($.$slots, "event", { event: f }, () => [
           he("div", sn, ve(f.title), 1),
           T(n).time && !r.inAllDayBar && !(f._.multiday && !a.value) ? (R(), G("div", ln, [
             T(c).isMonth ? (R(), G("span", rn, ",")) : ae("", !0),
@@ -1764,7 +1754,7 @@ const vt = (r, e) => {
             class: "vuecal__event-content",
             innerHTML: f.content
           }, null, 8, dn))
-        ])
+        ], void 0, 2)
       ]),
       D.value ? (R(), G("div", {
         key: 0,
@@ -1993,7 +1983,7 @@ const vt = (r, e) => {
           var L;
           a = null, (L = P["delayed-click"]) == null || L.call(P, { e: A, cell: X.value, cursor: q, view: n });
         }, 400);
-      }, (c.time && n.isDay || n.isDays || n.isWeek) && (m.touchstart = (A) => {
+      }, (c.time && n.isDay || n.isDays || n.isWeek || n.isMonth) && (m.touchstart = (A) => {
         var q;
         ne(A.e || A), (q = P.touchstart) == null || q.call(P, { e: A, cell: X.value, cursor: z.value, view: n });
       }, m.mousedown = (A) => {
@@ -2058,8 +2048,8 @@ const vt = (r, e) => {
     }, me = async (m) => {
       var A, q;
       const P = m.type === "touchend";
-      document.removeEventListener(P ? "touchmove" : "mousemove", Q, { passive: !1 }), D.touchAndDragTimer && (clearTimeout(D.touchAndDragTimer), D.touchAndDragTimer = null), D.dragging && ((q = (A = te.value)["drag-end"]) == null || q.call(A, { e: m, cell: X.value, cursor: z.value, view: n }), p.isDraggingCell = !1, c.editableEvents.create && D.canTouchAndDrag && (g.value = !0, await ce(m), g.value = !1)), D.holdTimer = clearTimeout(D.holdTimer), D.holding = !1, D.dragging = !1, D.startX = 0, D.startY = 0, D.moveX = 0, D.moveY = 0, D.startPercentageX = 0, D.startPercentageY = 0, D.movePercentageX = 0, D.movePercentageY = 0, D.thresholdPassed = !1, D.schedule = null, D.canTouchAndDrag = null;
-    }, ce = async (m) => {
+      document.removeEventListener(P ? "touchmove" : "mousemove", Q, { passive: !1 }), D.touchAndDragTimer && (clearTimeout(D.touchAndDragTimer), D.touchAndDragTimer = null), D.dragging && ((q = (A = te.value)["drag-end"]) == null || q.call(A, { e: m, cell: X.value, cursor: z.value, view: n }), p.isDraggingCell = !1, c.editableEvents.create && D.canTouchAndDrag && (g.value = !0, await ue(m), g.value = !1)), D.holdTimer = clearTimeout(D.holdTimer), D.holding = !1, D.dragging = !1, D.startX = 0, D.startY = 0, D.moveX = 0, D.moveY = 0, D.startPercentageX = 0, D.startPercentageY = 0, D.movePercentageX = 0, D.movePercentageY = 0, D.thresholdPassed = !1, D.schedule = null, D.canTouchAndDrag = null;
+    }, ue = async (m) => {
       var E;
       if (!W.value) return;
       let { start: P, end: A, startMinutes: q, endMinutes: x } = y.value;
@@ -2091,7 +2081,7 @@ const vt = (r, e) => {
       Ve(), a && (a = clearTimeout(a)), await qe();
     }), (m, P) => {
       var A, q, x;
-      return R(), G("div", ue({
+      return R(), G("div", ce({
         class: "vuecal__cell",
         ref_key: "cellEl",
         ref: j
@@ -2099,10 +2089,7 @@ const vt = (r, e) => {
         "data-start": e.start.getTime(),
         class: se.value
       }), [
-        m.$slots.cell ? N(m.$slots, "cell", {
-          key: 0,
-          cell: X.value
-        }) : ae("", !0),
+        m.$slots.cell ? N(m.$slots, "cell", { cell: X.value }, void 0, void 0, 0) : ae("", !0),
         (q = (A = w.value) == null ? void 0 : A.default) != null && q.length && !((x = T(c).schedules) != null && x.length) ? (R(!0), G(fe, { key: 1 }, we(w.value.default, (L, d) => (R(), G("div", {
           class: ye(["vuecal__special-hours", L.class]),
           style: pe(L.style),
@@ -2166,21 +2153,21 @@ const vt = (r, e) => {
                 m.$slots["event.all-day"] && e.allDay ? {
                   name: "event.all-day",
                   fn: K((B) => [
-                    N(m.$slots, "event.all-day", ue({ ref_for: !0 }, B))
+                    N(m.$slots, "event.all-day", ce({ ref_for: !0 }, B))
                   ]),
                   key: "0"
                 } : void 0,
                 m.$slots[`event.${T(n).id}`] ? {
                   name: `event.${T(n).id}`,
                   fn: K((B) => [
-                    N(m.$slots, `event.${T(n).id}`, ue({ ref_for: !0 }, B))
+                    N(m.$slots, `event.${T(n).id}`, ce({ ref_for: !0 }, B))
                   ]),
                   key: "1"
                 } : void 0,
                 m.$slots.event ? {
                   name: "event",
                   fn: K((B) => [
-                    N(m.$slots, "event", ue({ ref_for: !0 }, B))
+                    N(m.$slots, "event", ce({ ref_for: !0 }, B))
                   ]),
                   key: "2"
                 } : void 0
@@ -2236,21 +2223,21 @@ const vt = (r, e) => {
                 m.$slots["event.all-day"] && e.allDay ? {
                   name: "event.all-day",
                   fn: K((d) => [
-                    N(m.$slots, "event.all-day", ue({ ref_for: !0 }, d))
+                    N(m.$slots, "event.all-day", ce({ ref_for: !0 }, d))
                   ]),
                   key: "0"
                 } : void 0,
                 m.$slots[`event.${T(n).id}`] ? {
                   name: `event.${T(n).id}`,
                   fn: K((d) => [
-                    N(m.$slots, `event.${T(n).id}`, ue({ ref_for: !0 }, d))
+                    N(m.$slots, `event.${T(n).id}`, ce({ ref_for: !0 }, d))
                   ]),
                   key: "1"
                 } : void 0,
                 m.$slots.event ? {
                   name: "event",
                   fn: K((d) => [
-                    N(m.$slots, "event", ue({ ref_for: !0 }, d))
+                    N(m.$slots, "event", ce({ ref_for: !0 }, d))
                   ]),
                   key: "2"
                 } : void 0
@@ -2264,10 +2251,7 @@ const vt = (r, e) => {
             style: pe(y.value.style)
           }, ve(y.value.start) + " - " + ve(y.value.end), 5)) : ae("", !0)
         ], 64)) : ae("", !0),
-        m.$slots["event-count"] ? N(m.$slots, "event-count", {
-          key: 4,
-          events: S.value
-        }) : I.value ? (R(), G("div", Tn, ve(S.value.length), 1)) : ae("", !0),
+        m.$slots["event-count"] ? N(m.$slots, "event-count", { events: S.value }, void 0, void 0, 4) : I.value ? (R(), G("div", Tn, ve(S.value.length), 1)) : ae("", !0),
         T(n).nowLine.show && F.value && !r.allDay ? (R(), G("div", {
           key: 6,
           class: "vuecal__now-line",
@@ -2422,13 +2406,13 @@ const vt = (r, e) => {
           b.$slots["event.all-day"] ? {
             name: "event.all-day",
             fn: K((g) => [
-              N(b.$slots, "event.all-day", ue({ ref_for: !0 }, g))
+              N(b.$slots, "event.all-day", ce({ ref_for: !0 }, g))
             ]),
             key: "0"
           } : {
             name: "event",
             fn: K((g) => [
-              N(b.$slots, "event", ue({ ref_for: !0 }, g))
+              N(b.$slots, "event", ce({ ref_for: !0 }, g))
             ]),
             key: "1"
           }
@@ -2563,63 +2547,63 @@ const vt = (r, e) => {
         g.$slots.cell ? {
           name: "cell",
           fn: K((W) => [
-            N(g.$slots, "cell", ue({ ref_for: !0 }, W))
+            N(g.$slots, "cell", ce({ ref_for: !0 }, W))
           ]),
           key: "0"
         } : void 0,
         g.$slots["cell-date"] ? {
           name: "cell-date",
           fn: K((W) => [
-            N(g.$slots, "cell-date", ue({ ref_for: !0 }, W))
+            N(g.$slots, "cell-date", ce({ ref_for: !0 }, W))
           ]),
           key: "1"
         } : void 0,
         g.$slots["cell-content"] ? {
           name: "cell-content",
           fn: K((W) => [
-            N(g.$slots, "cell-content", ue({ ref_for: !0 }, W))
+            N(g.$slots, "cell-content", ce({ ref_for: !0 }, W))
           ]),
           key: "2"
         } : void 0,
         g.$slots["cell-events"] ? {
           name: "cell-events",
           fn: K((W) => [
-            N(g.$slots, "cell-events", ue({ ref_for: !0 }, W))
+            N(g.$slots, "cell-events", ce({ ref_for: !0 }, W))
           ]),
           key: "3"
         } : void 0,
         g.$slots[`event.${T(o).id}`] ? {
           name: `event.${T(o).id}`,
           fn: K((W) => [
-            N(g.$slots, `event.${T(o).id}`, ue({ ref_for: !0 }, W))
+            N(g.$slots, `event.${T(o).id}`, ce({ ref_for: !0 }, W))
           ]),
           key: "4"
         } : void 0,
         g.$slots["event.all-day"] ? {
           name: "event.all-day",
           fn: K((W) => [
-            N(g.$slots, "event.all-day", ue({ ref_for: !0 }, W))
+            N(g.$slots, "event.all-day", ce({ ref_for: !0 }, W))
           ]),
           key: "5"
         } : void 0,
         g.$slots.event ? {
           name: "event",
           fn: K((W) => [
-            N(g.$slots, "event", ue({ ref_for: !0 }, W))
+            N(g.$slots, "event", ce({ ref_for: !0 }, W))
           ]),
           key: "6"
         } : void 0,
         g.$slots["event-count"] ? {
           name: "event-count",
           fn: K((W) => [
-            N(g.$slots, "event-count", ue({ ref_for: !0 }, W))
+            N(g.$slots, "event-count", ce({ ref_for: !0 }, W))
           ]),
           key: "7"
         } : void 0,
         g.$slots["now-line"] ? {
           name: "now-line",
           fn: K((W) => [
-            N(g.$slots, "now-line", ue({ ref_for: !0 }, W))
+            N(g.$slots, "now-line", ce({ ref_for: !0 }, W))
           ]),
           key: "8"
         } : void 0
@@ -2696,10 +2680,7 @@ const vt = (r, e) => {
       "data-locale": a.locale,
       style: pe(l.value)
     }, [
-      a.$slots.diy ? N(a.$slots, "diy", {
-        key: 0,
-        vuecal: T(Y)
-      }) : (R(), G(fe, { key: 1 }, [
+      a.$slots.diy ? N(a.$slots, "diy", { vuecal: T(Y) }, void 0, void 0, 0) : (R(), G(fe, { key: 1 }, [
         Pe(tn, null, Ae({ _: 2 }, [
           a.$slots.header ? {
             name: "header",
